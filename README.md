@@ -83,7 +83,54 @@ After deployment:
 -Verified ALB target group is healthy.
 
 
-# Step 5: Configure GitHub Actions (CI/CD)
+# Step 5: Access the Application
+
+After successful deployment:
+
+Go to AWS Console.
+
+Open EC2 → Load Balancers.
+
+Copy the ALB DNS URL.
+
+Example:
+
+http://my-alb-123456.ap-south-1.elb.amazonaws.com
+
+Open the DNS URL in browser.
+
+Strapi application loads successfully.
+
+
+# Step 6: Enable CloudWatch Container Insights
+
+Container Insights is enabled in ECS Cluster to collect:
+
+-Running Task Count
+-Network In
+-Network Out
+
+These metrics are required for monitoring ECS Service performance.
+
+
+# Step 7 – Create CloudWatch Dashboard
+
+Terraform creates a CloudWatch Dashboard named:
+
+Strapi-ECS-Dashboard
+
+Dashboard includes:
+
+- CPU Utilization
+- Memory Utilization
+- Running Task Count
+- Network In
+- Network Out
+
+These metrics help in monitoring application health and performance.
+
+
+## Step 8: Configure GitHub Actions (CI/CD)
 
 Added workflow file inside:
 
@@ -116,23 +163,3 @@ CI builds Docker image and pushes image to ecr.
 CD initialize terrform and terraform apply to revision the task definition.
 
 ECS service updates automatically.
-
-
-
-# Step 6: Access the Application
-
-After successful deployment:
-
-Go to AWS Console.
-
-Open EC2 → Load Balancers.
-
-Copy the ALB DNS URL.
-
-Example:
-
-http://my-alb-123456.ap-south-1.elb.amazonaws.com
-
-Open the DNS URL in browser.
-
-Strapi application loads successfully.
