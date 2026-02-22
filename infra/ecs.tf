@@ -1,10 +1,9 @@
-resource "aws_cloudwatch_log_group" "ecs_logs" {
-  name              = "/ecs/strapi"
-  retention_in_days = 7
-}
-
 resource "aws_ecs_cluster" "strapi_cluster" {
   name = "strapi-cluster"
+  setting {
+    name  = "containerInsights"
+    value = "enabled"
+  }
 }
 
 resource "aws_ecs_task_definition" "strapi_task" {
